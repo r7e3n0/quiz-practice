@@ -251,6 +251,48 @@ button:disabled {
     margin-top: 24px;
 }
 
+/* 正解・不正解ボタンを横並びにする */
+#result-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+#result-buttons button {
+    flex: 1;
+    width: 50%;
+}
+
+/* 問題一覧の各項目 */
+.question-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+}
+
+/* 問題文・答え */
+.question-item-text {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 編集・削除ボタン */
+.question-item-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.question-item-buttons button {
+    width: 52px;
+    padding: 4px 2px;
+    font-size: 13px;
+    min-height: 0;
+}
+
 /* ===================================
    PC表示
 =================================== */

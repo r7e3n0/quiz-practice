@@ -21,7 +21,7 @@ const supabase = createClient(
 // ===================================
 
 // 文字送り速度（ミリ秒）
-const TYPING_SPEED = 200;
+const TYPING_SPEED = 100;
 
 // ===================================
 // HTML要素の取得
@@ -239,7 +239,8 @@ async function startQuiz(mode) {
     const { data: histories, error: historyError } =
         await supabase
             .from('answer_history')
-            .select('question_id, is_correct');
+            .select('question_id, is_correct, created_at')
+            .order('created_at', { ascending: false });
 
     if (historyError) {
         alert(
@@ -249,14 +250,15 @@ async function startQuiz(mode) {
         return;
     }
 
-    // 正解数・不正解数を集計
+    // 正解数・不正解数・直近の回答結果を集計
     const counts = {};
 
     histories.forEach(history => {
         if (!counts[history.question_id]) {
             counts[history.question_id] = {
                 correct: 0,
-                incorrect: 0
+                incorrect: 0,
+                latestCorrect: history.is_correct
             };
         }
 
@@ -272,7 +274,7 @@ async function startQuiz(mode) {
 
     if (mode === 'incorrect') {
         targetQuestions = questions.filter(question =>
-            (counts[question.id]?.incorrect ?? 0) > 0
+            counts[question.id]?.latestCorrect === false
         );
     }
 
@@ -283,14 +285,20 @@ async function startQuiz(mode) {
 
     // 出題重みを計算
     const weightedQuestions = targetQuestions.map(question => {
-        const correct =
-            counts[question.id]?.correct ?? 0;
+        const history = counts[question.id];
 
-        const incorrect =
-            counts[question.id]?.incorrect ?? 0;
+        let weight;
 
-        const weight =
-            (incorrect + 1) / (correct + 1);
+        if (!history) {
+            // 未出題：最も出やすい
+            weight = 3;
+        } else if (history.latestCorrect === false) {
+            // 直近不正解：過去の不正解が多いほど出やすい
+            weight = 2 + history.incorrect / (history.incorrect + 1);
+        } else {
+            // 直近正解：過去の正解が多いほど出にくい
+            weight = 1 / (history.correct + 1);
+        }
 
         return {
             question,
@@ -333,6 +341,9 @@ async function startQuiz(mode) {
     answerButton.hidden = false;
     resultButtons.hidden = true;
 
+    currentCharIndex = 0;
+    stopButton.textContent = 'STOP';
+
     startTyping();
 }
 
@@ -342,9 +353,6 @@ async function startQuiz(mode) {
 
 function startTyping() {
     clearInterval(typingTimer);
-
-    currentCharIndex = 0;
-    questionElement.textContent = '';
 
     const question = currentQuestion.question_text;
 
@@ -356,6 +364,7 @@ function startTyping() {
 
         if (currentCharIndex >= question.length) {
             stopTyping();
+            stopButton.hidden = true;
         }
     }, TYPING_SPEED);
 }
@@ -370,7 +379,15 @@ function stopTyping() {
 // ===================================
 
 stopButton.addEventListener('click', () => {
-    stopTyping();
+    if (typingTimer) {
+        // 文字送り中なら停止
+        stopTyping();
+        stopButton.textContent = '再開';
+    } else {
+        // 停止中なら再開
+        stopButton.textContent = 'STOP';
+        startTyping();
+    }
 });
 
 // ===================================
@@ -482,7 +499,8 @@ async function loadQuestions() {
     const keyword = searchInput.value.trim().toLowerCase();
 
     const filteredQuestions = allManageQuestions.filter(question =>
-        question.question_text.toLowerCase().includes(keyword)
+        question.question_text.toLowerCase().includes(keyword) ||
+        question.answer_text.toLowerCase().includes(keyword)
     );
 
     if (filteredQuestions.length === 0) {
@@ -552,10 +570,25 @@ async function loadQuestions() {
             await loadQuestions();
         });
 
-        item.appendChild(questionText);
-        item.appendChild(answerText);
-        item.appendChild(editButton);
-        item.appendChild(deleteButton);
+        // 問題文・答えをまとめる
+        const textArea = document.createElement('div');
+        textArea.classList.add('question-item-text');
+
+        textArea.appendChild(questionText);
+        textArea.appendChild(answerText);
+
+        // 編集・削除ボタンをまとめる
+        const buttonArea = document.createElement('div');
+        buttonArea.classList.add('question-item-buttons');
+
+        buttonArea.appendChild(editButton);
+        buttonArea.appendChild(deleteButton);
+
+        // 左右に配置
+        item.classList.add('question-item');
+
+        item.appendChild(textArea);
+        item.appendChild(buttonArea);
 
         questionList.appendChild(item);
     });

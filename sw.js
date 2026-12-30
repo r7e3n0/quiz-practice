@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'quiz-practice-v8';
+const CACHE_NAME = 'quiz-practice-v1.0';
 
 const FILES_TO_CACHE = [
     './',
