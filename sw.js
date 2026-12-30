@@ -27,7 +27,11 @@ self.addEventListener('activate', event => {
         caches.keys().then(cacheNames => {
             return Promise.all(
                 cacheNames
-                    .filter(cacheName => cacheName !== CACHE_NAME)
+                    .filter(
+                        cacheName =>
+                            cacheName.startsWith('quiz-practice-') &&
+                            cacheName !== CACHE_NAME
+                    )
                     .map(cacheName => caches.delete(cacheName))
             );
         })
@@ -62,3 +66,4 @@ self.addEventListener('fetch', event => {
         })
     );
 });
+
