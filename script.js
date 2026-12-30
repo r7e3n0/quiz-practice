@@ -416,10 +416,13 @@ async function saveAnswer(isCorrect) {
         return;
     }
 
+    const questionId = currentQuestion.id;
+
+    // 回答履歴を保存
     const { error } = await supabase
         .from('answer_history')
         .insert({
-            question_id: currentQuestion.id,
+            question_id: questionId,
             is_correct: isCorrect
         });
 
@@ -429,6 +432,59 @@ async function saveAnswer(isCorrect) {
             error.message
         );
         return;
+    }
+
+    // 直近3回の回答履歴を取得
+    const { data: histories, error: historyError } =
+        await supabase
+            .from('answer_history')
+            .select('is_correct')
+            .eq('question_id', questionId)
+            .order('created_at', { ascending: false })
+            .limit(3);
+
+    if (historyError) {
+        alert(
+            '回答履歴の確認に失敗しました：' +
+            historyError.message
+        );
+        return;
+    }
+
+    // 直近3回すべて正解なら削除
+    if (
+        histories.length === 3 &&
+        histories.every(history => history.is_correct)
+    ) {
+        // 回答履歴を削除
+        const { error: deleteHistoryError } = await supabase
+            .from('answer_history')
+            .delete()
+            .eq('question_id', questionId);
+
+        if (deleteHistoryError) {
+            alert(
+                '回答履歴の削除に失敗しました：' +
+                deleteHistoryError.message
+            );
+            return;
+        }
+
+        // 問題を物理削除
+        const { error: deleteQuestionError } = await supabase
+            .from('questions')
+            .delete()
+            .eq('id', questionId);
+
+        if (deleteQuestionError) {
+            alert(
+                '問題の削除に失敗しました：' +
+                deleteQuestionError.message
+            );
+            return;
+        }
+
+        alert('3回連続正解！問題を削除しました！');
     }
 
     startQuiz(currentMode);
