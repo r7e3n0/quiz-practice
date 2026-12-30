@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>クイズ練習アプリ</title>
+
+    <meta name="theme-color" content="#F3F5F9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="./icon-512.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <h1>クイズ練習アプリ</h1>
+
+        <!-- ログイン画面 -->
+        <section id="login-area" class="screen">
+            <h2>ログイン</h2>
+
+            <input type="email" id="email" placeholder="メールアドレス" autocomplete="username">
+
+            <input type="password" id="password" placeholder="パスワード" autocomplete="current-password">
+
+            <button id="login-button">ログイン</button>
+
+            <p id="message" class="message"></p>
+        </section>
+
+        <!-- ホーム画面 -->
+        <section id="home-area" class="screen" hidden>
+            <h2>メニュー</h2>
+
+            <div class="button-group">
+                <button id="all-questions-button">
+                    全問題から出題
+                </button>
+
+                <button id="incorrect-questions-button">
+                    間違えた問題から出題
+                </button>
+
+                <button id="manage-questions-button" class="secondary-button">
+                    問題を管理する
+                </button>
+            </div>
+        </section>
+
+        <!-- クイズ画面 -->
+        <section id="quiz-area" class="screen" hidden>
+            <div class="quiz-card">
+
+                <h2 id="question-text" class="question-text"></h2>
+
+                <p id="answer-text" class="answer-text" hidden></p>
+
+            </div>
+
+            <div class="button-group">
+                <button id="stop-button" class="secondary-button">
+                    STOP
+                </button>
+
+                <button id="answer-button">
+                    答えを見る
+                </button>
+            </div>
+
+            <div id="result-buttons" class="button-group" hidden>
+                <button id="correct-button" class="correct-button">
+                    正解
+                </button>
+
+                <button id="incorrect-button" class="incorrect-button">
+                    不正解
+                </button>
+            </div>
+
+            <button id="home-button" class="text-button">
+                ホームに戻る
+            </button>
+        </section>
+
+        <!-- 問題管理画面 -->
+        <section id="manage-area" class="screen" hidden>
+            <h2>問題管理</h2>
+            <input type="text" id="search-input" placeholder="問題文を検索" />
+            <button id="add-question-button">
+                ＋ 新しい問題を追加
+            </button>
+
+            <div id="question-list">
+                <!-- 登録済みの問題をここに表示 -->
+            </div>
+
+            <button id="manage-home-button" class="text-button">
+                ホームに戻る
+            </button>
+        </section>
+
+        <!-- 問題追加・編集画面 -->
+        <section id="edit-area" class="screen" hidden>
+            <h2 id="edit-title">問題を追加</h2>
+
+            <button id="cancel-edit-button" class="secondary-button">
+                キャンセル
+            </button>
+
+            <div class="input-group">
+                <label for="question-input">問題文</label>
+
+                <textarea id="question-input" placeholder="問題文を入力してください" rows="4"></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="answer-input">答え</label>
+
+                <textarea id="answer-input" placeholder="答えを入力してください" rows="2"></textarea>
+            </div>
+
+            <div class="button-group">
+                <button id="save-question-button">
+                    保存する
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>

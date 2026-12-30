@@ -1,0 +1,266 @@
+/* ===================================
+   全体設定
+=================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 16px;
+    background: #F3F5F9;
+    color: #263445;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 12px 0 28px;
+    color: #1D3557;
+    font-size: 26px;
+    text-align: center;
+}
+
+h2 {
+    margin: 0 0 24px;
+    color: #1D3557;
+    font-size: 21px;
+    text-align: center;
+}
+
+/* hidden属性を必ず優先 */
+[hidden] {
+    display: none !important;
+}
+
+/* ===================================
+   画面共通
+=================================== */
+
+.screen {
+    width: 100%;
+    padding: 24px 20px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(29, 53, 87, 0.07);
+}
+
+/* ===================================
+   入力欄
+=================================== */
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 14px;
+    border: 1px solid #D5DDE8;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #263445;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2878D0;
+    box-shadow: 0 0 0 3px rgba(40, 120, 208, 0.12);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #1D3557;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ===================================
+   ボタン共通
+=================================== */
+
+button {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin: 10px 0;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #2878D0;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.15s;
+}
+
+button:active {
+    opacity: 0.8;
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    width: 100%;
+}
+
+/* サブボタン */
+.secondary-button {
+    background: #E8EEF6;
+    color: #1D3557;
+}
+
+/* テキストボタン */
+.text-button {
+    margin-top: 24px;
+    background: transparent;
+    color: #52677F;
+    border: 1px solid #D5DDE8;
+}
+
+/* 正解・不正解 */
+.correct-button {
+    background: #2E9B69;
+}
+
+.incorrect-button {
+    background: #D9534F;
+}
+
+/* ===================================
+   メッセージ
+=================================== */
+
+.message {
+    color: #D9534F;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* ===================================
+   クイズ画面
+=================================== */
+
+.quiz-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 220px;
+    margin-bottom: 20px;
+    padding: 24px 18px;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    background: #FAFBFD;
+}
+
+.question-text {
+    margin: 0;
+    color: #1D3557;
+    font-size: 22px;
+    line-height: 1.8;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.answer-text {
+    margin: 20px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid #D5DDE8;
+    color: #2878D0;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.7;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* ===================================
+   問題管理画面
+=================================== */
+
+#add-question-button {
+    margin-bottom: 24px;
+}
+
+#question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+#question-list>div {
+    padding: 16px;
+    border: 1px solid #E0E6EF;
+    border-radius: 12px;
+    background: #FAFBFD;
+}
+
+#question-list p {
+    margin: 0 0 10px;
+    color: #263445;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#question-list button {
+    margin: 12px 0 0;
+}
+
+/* ===================================
+   問題追加・編集画面
+=================================== */
+
+#edit-area h2 {
+    text-align: left;
+}
+
+#save-question-button {
+    margin-top: 24px;
+}
+
+/* ===================================
+   PC表示
+=================================== */
+
+@media (min-width: 600px) {
+    body {
+        padding-top: 40px;
+    }
+
+    .screen {
+        padding: 32px;
+    }
+}
